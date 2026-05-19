@@ -2,30 +2,122 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Earth Theme</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1E3E2B, #305842, #47775D, #84A98C);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #F7E7DC;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        h1 {
+            margin-top: 0;
+            font-weight: 600;
+            color: #F7E7DC;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 15px;
+        }
+        .home-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+        .info-item:hover {
+            transform: translateX(5px);
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .info-label {
+            font-size: 14px;
+            color: #CAD2C5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .info-value {
+            font-weight: 600;
+            font-size: 16px;
+            color: #FFFFFF;
+        }
+        .logout-btn {
+            display: inline-block;
+            background: linear-gradient(to right, #B7410E, #8C300A);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(183, 65, 14, 0.4);
+            color: white;
+        }
+    </style>
 </head>
 <body>
-<h1>Home</h1>
+    <div class="container">
+        <h1>Your Profile</h1>
+        
+        <div class="home-info">
+            <div class="info-item">
+                <span class="info-label">Username</span>
+                <span class="info-value" th:text="${user.username}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Nama</span>
+                <span class="info-value" th:text="${profile.nama}"></span>
+            </div>
+            
+            <div class="info-item">
+                <span class="info-label">Alamat</span>
+                <span class="info-value" th:text="${profile.alamat}"></span>
+            </div>
+        </div>
 
-<p>
-    Username:
-    <span th:text="${user.username}"></span>
-</p>
-
-<p>
-    Nama:
-    <span th:text="${profile.nama}"></span>
-</p>
-
-<p>
-    Alamat:
-    <span th:text="${profile.alamat}"></span>
-</p>
-
-<a th:href="@{/logout}">
-    Logout
-</a>
-
+        <a class="logout-btn" th:href="@{/logout}">
+            Logout
+        </a>
+    </div>
 </body>
 </html>
-
